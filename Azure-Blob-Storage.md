@@ -33,6 +33,26 @@ Everything which is stored in Blob Storage are stored in container. So In order 
 
 **BlobServiceClient** established connection with Blob Storage, however the item is stored into container so **BlobContainerClient** object would  be needed connect specific container and fetch items. BlobServiceClient object provides **GetBlobContainerClient** method which takes container's name as parameter and returns BlobContainerClient. 
 
+**Get Container Items (Files)**
+
+`List<string> result = new List<string>();`
+`await foreach (BlobItem item in client.GetBlobsAsync())`
+`{`
+ `result.Add(Flurl.Url.Combine(`
+ `client.Uri.AbsoluteUri,`
+                    `item.Name`
+                    `));`
+
+As state earlier, files stored in Blob Storage are accessible through Url. So first need to get all items from blob **GetBlobsAsync** function fetch BlobItem from container. BlobItem object Url and Name properties gives the complete url to access file. In above code the files Url is stored into a list of string. 
+
+**Upload Items**
+
+`string blobName = Guid.NewGuid().ToString().ToLower().Replace("-", String.Empty);`
+            `BlobClient blobClient = containerClient.GetBlobClient(blobName);`
+            `await blobClient.UploadAsync(fileObject);`
+To upload file, **BlobClient** of **BlobContainerClient** would be require with file name which is going to be uploaded(created) in container. GetBlobClient method of BlobContainerClient create a client with new file to be uploaded.  
+
+
 
 
 
