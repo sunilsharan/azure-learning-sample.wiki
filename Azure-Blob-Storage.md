@@ -50,7 +50,9 @@ As state earlier, files stored in Blob Storage are accessible through Url. So fi
 `string blobName = Guid.NewGuid().ToString().ToLower().Replace("-", String.Empty);`
             `BlobClient blobClient = containerClient.GetBlobClient(blobName);`
             `await blobClient.UploadAsync(fileObject);`
-To upload file, **BlobClient** of **BlobContainerClient** would be require with file name which is going to be uploaded(created) in container. GetBlobClient method of BlobContainerClient create a client with new file to be uploaded.  
+To upload file, **BlobClient** of **BlobContainerClient** would be require with file name which is going to be uploaded(created) in container. GetBlobClient method of BlobContainerClient create a client object with new file to be uploaded. **UploadAsync** method which take stream as input, upload file to blob.
+
+
 
 
 
