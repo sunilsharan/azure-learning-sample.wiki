@@ -19,10 +19,29 @@ Source code has two component API and Application. API provides intermediate lay
 API 
 
 Fist thing first, declaring connection string to connect to Azure Blob Storage. The connection string is composition of following 
-1. AccountName: this would be Azure account name, for local emulator the account name would be **devstoreaccount1**
-2. AccountKey: Haskey for securing data
+**Connection String Properties**
+1. AccountName: Azure account name, for local emulator the account name would be **devstoreaccount1**
+2. AccountKey: Haskey 
 3. DefaultEndPointProtocol: Communication protocol, for local emulator it would http
-4. BobEndpoint: Url of the blob storage (for local emularot http://127.0.0.1:1001/devstoreaccount1"
+4. BobEndpoint: Url of the blob storage (for local emularot http://127.0.0.1:1001/devstoreaccount1)
+
+Everything which is stored in Blob Storage are stored in container. So In order to connect to blob storage, first connect to Blob Storage and then get container where item is store.
+
+
+`` BlobServiceClient client = new BlobServiceClient(BlobConnectionString);``
+``BlobContainerClient containerClient = client.GetBlobContainerClient(ContainerName);``
+
+**BlobServiceClient** established connection with Blob Storage, however the item is stored into container so **BlobContainerClient** object would  be needed connect specific container and fetch items. BlobServiceClient object provides **GetBlobContainerClient** method which takes container's name as parameter and returns BlobContainerClient. 
+
+
+
+
+
+
+
+
+
+
 
 
 
